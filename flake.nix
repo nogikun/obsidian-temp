@@ -1,5 +1,5 @@
 {
-  description = "Odekake development environment";
+  description = "Obsidian vault template — 開発環境";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -18,6 +18,11 @@
             pkgs.mise      # ランタイム管理（Node / Python 等）
             pkgs.direnv    # 環境自動切り替え
             pkgs.go-task   # タスクランナー（Taskfile.yml）
+
+            # scripts/setup.sh の依存
+            pkgs.curl      # GitHub Release の取得
+            pkgs.jq        # plugins.json / data.json の加工
+            pkgs.unzip     # zip でしか配布されないプラグインの展開
           ];
 
           shellHook = ''

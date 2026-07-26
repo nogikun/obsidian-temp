@@ -9,6 +9,7 @@ tasks:
     silent: true
     cmds:
       - task --list-all --sort none
+
   # =============================================================================
   # 初期化 — 開発環境セットアップ
   # =============================================================================
@@ -18,5 +19,63 @@ tasks:
       - git config --local commit.template .commit-template
       - mise trust .mise.toml
       - mise install
-      # - pipx install pre-commit
-      # - pre-commit install
+
+  # =============================================================================
+  # Vault セットアップ
+  # =============================================================================
+  setup:
+    desc: config/ と .env から .obsidian/ を組み立てる（プラグイン / テーマも取得）
+    cmds:
+      - cmd: pwsh -NoProfile -File scripts/setup.ps1 {{.CLI_ARGS}}
+        platforms: [windows]
+      - cmd: bash scripts/setup.sh {{.CLI_ARGS}}
+        platforms: [darwin, linux]
+
+  setup:config:
+    desc: 設定ファイルだけ入れ直す（プラグイン本体はダウンロードしない）
+    cmds:
+      - cmd: pwsh -NoProfile -File scripts/setup.ps1 -SkipDownload
+        platforms: [windows]
+      - cmd: bash scripts/setup.sh --skip-download
+        platforms: [darwin, linux]
+
+  setup:force:
+    desc: プラグイン / テーマを再ダウンロードして .obsidian/ を作り直す
+    cmds:
+      - cmd: pwsh -NoProfile -File scripts/setup.ps1 -Force
+        platforms: [windows]
+      - cmd: bash scripts/setup.sh --force
+        platforms: [darwin, linux]
+
+  sync:
+    desc: Obsidian 側で変更した設定を config/ に取り込む（シークレットを含むものは除外）
+    cmds:
+      - cmd: pwsh -NoProfile -File scripts/sync.ps1
+        platforms: [windows]
+      - cmd: bash scripts/sync.sh
+        platforms: [darwin, linux]
+
+  # =============================================================================
+  # 安全確認 / 後片付け
+  # =============================================================================
+  check:
+    desc: コミット前のシークレット混入チェック（APIキー / トークン / 秘密鍵）
+    silent: true
+    cmds:
+      - |
+        # --untracked: まだ add していないファイルも対象にする（.gitignore 済みは除外される）
+        if git grep --untracked -nIE '(sk-[A-Za-z0-9_-]{20,}|gh[pusor]_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{30,}|BEGIN [A-Z ]*PRIVATE KEY)' -- . ':(exclude)Taskfile.yml'; then
+          echo ''
+          echo '!! 上記はシークレットの可能性があります。コミットしないでください。'
+          exit 1
+        else
+          echo 'OK: シークレットらしき文字列は見つかりませんでした。'
+        fi
+
+  clean:
+    desc: 生成物（.obsidian/）を削除する。config/ と .env は消さない
+    cmds:
+      - cmd: pwsh -NoProfile -Command "Remove-Item -Recurse -Force .obsidian -ErrorAction SilentlyContinue"
+        platforms: [windows]
+      - cmd: rm -rf .obsidian
+        platforms: [darwin, linux]
