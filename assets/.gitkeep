@@ -1,0 +1,4 @@
+# 添付ファイル置き場
+#
+# obsidian-custom-attachment-location の設定により、ノートに貼り付けた画像などは
+# `assets/<ノート名>/` に自動で保存される。

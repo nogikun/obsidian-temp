@@ -1,0 +1,40 @@
+{
+  "$comment": [
+    "セットアップスクリプトが参照するプラグイン / テーマの一覧。",
+    "version は GitHub Release のタグとして解決される（'1.2.3' → 'v1.2.3' の順に試行し、",
+    "どちらも無ければ latest にフォールバック）。",
+    "バージョンを上げたいときはここを書き換えて `task setup` を再実行する。"
+  ],
+  "theme": {
+    "name": "Minimal",
+    "repo": "kepano/obsidian-minimal",
+    "version": "8.1.4"
+  },
+  "plugins": [
+    { "id": "better-export-pdf",                   "repo": "l1xnan/obsidian-better-export-pdf",             "version": "1.11.0" },
+    { "id": "copilot",                             "repo": "logancyang/obsidian-copilot",                   "version": "3.2.6" },
+    { "id": "editor-width-slider",                 "repo": "mugishomp/obsidian-editor-width-slider",        "version": "1.0.5" },
+    { "id": "obsidian-auto-link-title",            "repo": "zolrath/obsidian-auto-link-title",              "version": "1.5.5" },
+    { "id": "obsidian-completr",                   "repo": "tth05/obsidian-completr",                       "version": "3.2.0" },
+    { "id": "obsidian-custom-attachment-location", "repo": "mnaoumov/obsidian-custom-attachment-location",  "version": "10.3.1" },
+    { "id": "obsidian-enhancing-export",           "repo": "mokeyish/obsidian-enhancing-export",            "version": "1.11.1" },
+    { "id": "obsidian-git",                        "repo": "vinzent03/obsidian-git",                        "version": "2.37.1" },
+    { "id": "obsidian-hider",                      "repo": "kepano/obsidian-hider",                         "version": "1.6.1" },
+    { "id": "obsidian-icon-folder",                "repo": "florianwoelki/obsidian-iconize",                "version": "2.14.7" },
+    { "id": "obsidian-latex-suite",                "repo": "artisticat1/obsidian-latex-suite",              "version": "1.10.4" },
+    { "id": "obsidian-local-rest-api",             "repo": "coddingtonbear/obsidian-local-rest-api",        "version": "3.4.2" },
+    { "id": "obsidian-outliner",                   "repo": "vslinko/obsidian-outliner",                     "version": "4.9.0" },
+    { "id": "obsidian-pandoc",                     "repo": "oliverbalfour/obsidian-pandoc",                 "version": "0.4.1" },
+    { "id": "obsidian-paste-image-rename",         "repo": "reorx/obsidian-paste-image-rename",             "version": "1.6.1" },
+    { "id": "obsidian-style-settings",             "repo": "obsidian-community/obsidian-style-settings",    "version": "1.0.9" },
+    { "id": "obsidian-tasks-plugin",               "repo": "obsidian-tasks-group/obsidian-tasks",           "version": "7.22.0" },
+    { "id": "obsidian-textgenerator-plugin",       "repo": "nhaouari/obsidian-textgenerator-plugin",        "version": "0.7.52" },
+    { "id": "obsidian-tikzjax",                    "repo": "artisticat1/obsidian-tikzjax",                  "version": "0.5.2" },
+    { "id": "obsidian-zoom",                       "repo": "vslinko/obsidian-zoom",                         "version": "1.1.2" },
+    { "id": "reading-comments",                    "repo": "bumbrt/obsidian-reading-comments",              "version": "1.0.29" },
+    { "id": "smart-connections",                   "repo": "brianpetro/obsidian-smart-connections",         "version": "4.1.8" },
+    { "id": "smart-connections-visualizer",        "repo": "mossy1022/Smart-Connections-Visualizer",        "version": "1.0.27" },
+    { "id": "templater-obsidian",                  "repo": "silentvoid13/Templater",                        "version": "2.18.1" },
+    { "id": "url-into-selection",                  "repo": "denolehov/obsidian-url-into-selection",         "version": "1.11.4" }
+  ]
+}
