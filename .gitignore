@@ -23,3 +23,9 @@ copilot-index*.json
 .direnv/
 .DS_Store
 Thumbs.db
+
+
+
+
+# Ignore Smart Environment folder
+.smart-env
